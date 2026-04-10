@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Wars - A Ameaça Fantasma</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+  <style>
+    /* Botão de pular — discreto, canto inferior direito */
+    #btn-pular {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 99;
+      background: transparent;
+      border: 1px solid rgba(254, 218, 74, 0.35);
+      color: rgba(254, 218, 74, 0.55);
+      font-family: 'Pathway Gothic One', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+    #btn-pular:hover {
+      border-color: rgba(254, 218, 74, 0.9);
+      color: rgba(254, 218, 74, 0.95);
+      background: rgba(254, 218, 74, 0.07);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fade"></div>
+
+  <section class="star-wars">
+    <div class="crawl">
+      <div class="title">
+        <p>Episódio I</p>
+        <h1>A AMEAÇA FANTASMA</h1>
+      </div>
+
+      <p>A República Galáctica está em grande tumulto. Em disputa estão os impostos sobre as rotas comerciais para os sistemas estelares exteriores.</p>
+      <p>Na esperança de resolver o assunto com um bloqueio de implacáveis naves de guerra, a gananciosa federação de comércio interrompe todos os carregamentos para o pequeno planeta Naboo.</p>
+      <p>Enquanto o Congresso da República debate incessantemente esta alarmante cadeia de acontecimentos, o Supremo Chanceler mandava secretamente dois Cavaleiros Jedi, guardiões da paz e da justiça na galáxia, para resolver o conflito...</p>
+    </div>
+  </section>
+
+  <!-- SEM loop — a música termina e o script redireciona -->
+  <audio id="star-music" preload="auto">
+    <source src="music/star-wars-theme.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <!-- Botão pular: pequeno e discreto -->
+  <button id="btn-pular" onclick="window.location.href='main.html'">PULAR ›</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

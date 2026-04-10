@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Wars</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="pagina-inicial.css">
+  <style>
+    /* SEÇÃO DO JOGO */
+    .jogo-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+      gap: 40px;
+      padding: 60px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .jogo-titulo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 900;
+      letter-spacing: 8px;
+      color: rgb(216, 202, 0);
+      text-align: center;
+      text-shadow: 0 0 30px rgba(216, 202, 0, 0.5);
+    }
+
+    .jogo-subtitulo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(0.65rem, 1.5vw, 0.85rem);
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      margin-top: -30px;
+    }
+
+    .jogo-card {
+      position: relative;
+      width: 340px;
+      max-width: 90vw;
+      border: 1px solid rgba(216, 202, 0, 0.3);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: 0.4s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .jogo-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+        rgba(216, 202, 0, 0.08),
+        transparent 60%
+      );
+      z-index: 1;
+      transition: 0.4s;
+    }
+
+    .jogo-card:hover::before {
+      background: linear-gradient(135deg,
+        rgba(216, 202, 0, 0.18),
+        transparent 60%
+      );
+    }
+
+    .jogo-card:hover {
+      border-color: rgb(216, 202, 0);
+      transform: translateY(-6px);
+      box-shadow:
+        0 0 40px rgba(216, 202, 0, 0.25),
+        0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    .jogo-preview {
+      width: 100%;
+      height: 180px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Estrelas animadas no preview */
+    .jogo-preview::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(white 1px, transparent 1px) 0 0 / 30px 30px,
+        radial-gradient(white 1px, transparent 1px) 15px 15px / 30px 30px;
+      opacity: 0.25;
+      animation: previewStars 8s linear infinite;
+    }
+
+    @keyframes previewStars {
+      from { transform: translateY(0); }
+      to   { transform: translateY(30px); }
+    }
+
+    .jogo-nave-icon {
+      font-size: 4rem;
+      z-index: 2;
+      filter: drop-shadow(0 0 12px rgba(216, 202, 0, 0.8));
+      animation: flutuarNave 3s ease-in-out infinite;
+    }
+
+    @keyframes flutuarNave {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50%       { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    .jogo-info {
+      padding: 20px 22px;
+      background: rgba(0,0,0,0.7);
+      position: relative;
+      z-index: 2;
+    }
+
+    .jogo-nome {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: rgb(216, 202, 0);
+      margin-bottom: 8px;
+    }
+
+    .jogo-desc {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    .jogo-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 10px 0;
+      border: 1px solid rgba(216, 202, 0, 0.4);
+      border-radius: 2px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: rgb(216, 202, 0);
+      transition: 0.3s;
+      background: rgba(216, 202, 0, 0.05);
+    }
+
+    .jogo-card:hover .jogo-btn {
+      background: rgba(216, 202, 0, 0.15);
+      border-color: rgb(216, 202, 0);
+    }
+
+    .divisor-jogo {
+      width: 100%;
+      max-width: 800px;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgba(216, 202, 0, 0.4),
+        transparent
+      );
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <h1 class="logo-topo">STAR WARS</h1>
+    <nav class="desktop-nav">
+      <a href="#">Início</a>
+      <a href="#">Filmes</a>
+      <a href="#">Personagens</a>
+    </nav>
+  </div>
+</header>
+
+  <section class="hero">
+    <img
+      src="millennium-falcon.jpg"
+      alt="Millennium Falcon"
+      class="hero-bg"
+    >
+    <div class="hero-overlay"></div>
+    <div class="hero-title">
+      <span>STAR</span>
+      <span>WARS</span>
+    </div>
+  </section>
+
+  <!-- FUNDO ANIMADO -->
+  <div class="space"></div>
+
+  <!-- TELA PERSONAGENS (CARROSSEL) -->
+  <section id="personagens" class="tela ativa personagens">
+    <div class="carousel-wrapper">
+      <button class="carousel-btn left" onclick="mudarPagina(-1)">&#10094;</button>
+
+      <div class="carousel-viewport">
+        <div class="personagens-track">
+          <div class="card">
+            <img src="src/images/darth.jpg" alt="Darth Vader">
+            <p>DARTH VADER</p>
+          </div>
+          <div class="card">
+            <img src="src/images/han solo.jpg" alt="Han Solo">
+            <p>HAN SOLO</p>
+          </div>
+          <div class="card">
+            <img src="src/images/skywalker.jpg" alt="Luke Skywalker">
+            <p>LUKE SKYWALKER</p>
+          </div>
+          <div class="card">
+            <img src="src/images/leia.jpg" alt="Princesa Leia">
+            <p>LEIA</p>
+          </div>
+          <div class="card">
+            <img src="src/images/chewbacca.jpg" alt="Chewbacca">
+            <p>CHEWBACCA</p>
+          </div>
+          <div class="card">
+            <img src="src/images/R2-D2.jpg" alt="R2-D2">
+            <p>R2-D2</p>
+          </div>
+          <div class="card">
+            <img src="src/images/yoda.jpg" alt="Yoda">
+            <p>Yoda</p>
+          </div>
+          <div class="card">
+            <img src="src/images/storm trooper.jpg" alt="Storm Trooper">
+            <p>Storm Trooper</p>
+          </div>
+          <div class="card">
+            <img src="src/images/kylo ren.jpg" alt="Kylo Ren">
+            <p>Kylo Ren</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-btn right" onclick="mudarPagina(1)">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- TELA NAVES -->
+  <section id="naves" class="tela naves">
+    <div class="container">
+      <div class="card-wrapper">
+        <a href="#" class="card">
+          <div class="circle">
+            <img src="src/images/x-wing (1).png" alt="X-Wing">
+          </div>
+          <span>X-WING</span>
+        </a>
+        <button class="btn-saiba" onclick="abrirModal('X-WING', 'Caça da Aliança Rebelde, usado por Luke Skywalker.')">SAIBA MAIS</button>
+      </div>
+
+      <div class="card-wrapper">
+        <a href="#" class="card">
+          <div class="circle">
+            <img src="src/images/_CLASSIC Millennium Falcon Pic!.png" alt="Millennium Falcon">
+          </div>
+          <span>MILLENNIUM FALCON</span>
+        </a>
+        <button class="btn-saiba" onclick="abrirModal('MILLENNIUM FALCON', 'A nave mais rápida da galáxia, pilotada por Han Solo.')">SAIBA MAIS</button>
+      </div>
+
+      <div class="card-wrapper">
+        <a href="#" class="card">
+          <div class="circle">
+            <img src="src/images/tie.png" alt="TIE Fighter">
+          </div>
+          <span>TIE FIGHTER</span>
+        </a>
+        <button class="btn-saiba" onclick="abrirModal('TIE FIGHTER', 'Caça do Império Galáctico, rápido e mortal.')">SAIBA MAIS</button>
+      </div>
+
+      <div class="card-wrapper">
+        <a href="#" class="card">
+          <div class="circle">
+            <img src="src/images/Death star sphere.png" alt="Estrela da Morte">
+          </div>
+          <span>ESTRELA DA MORTE</span>
+        </a>
+        <button class="btn-saiba" onclick="abrirModal('ESTRELA DA MORTE', 'Estação espacial do Império capaz de destruir planetas.')">SAIBA MAIS</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitulo"></h2>
+        <button class="close" onclick="fecharModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalTexto"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SEÇÃO DO JOGO ===== -->
+  <div class="divisor-jogo"></div>
+
+  <section class="jogo-section">
+    <p class="jogo-subtitulo">— MISSÃO ESPECIAL —</p>
+    <h2 class="jogo-titulo">ENTRE NA BATALHA</h2>
+
+    <a href="../jogo-nave/index.html"class="jogo-card">
+      <div class="jogo-preview">
+        <span class="jogo-nave-icon">🚀</span>
+      </div>
+      <div class="jogo-info">
+        <p class="jogo-nome">SPACE SHOOTER</p>
+        <p class="jogo-desc">Pilote sua nave pelo espaço sideral.<br>Destrua os inimigos. Sobreviva à galáxia.</p>
+        <div class="jogo-btn">
+          ▶ &nbsp; JOGAR AGORA
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+
+    // Sidebar/overlay podem não existir — verificar antes de usar
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+
+    if (menuBtn && sidebar && overlay) {
+      menuBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
+        overlay.classList.toggle("show");
+      });
+      overlay.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+        overlay.classList.remove("show");
+      });
+    }
+
+    let paginaAtual = 0;
+    let cardsPorPagina = 3;
+    let totalPaginas = 0;
+
+    function atualizarCarrossel() {
+      const track = document.querySelector('.personagens-track');
+      const cards = document.querySelectorAll('.personagens-track .card');
+      const viewport = document.querySelector('.carousel-viewport');
+      
+      if (!track || cards.length === 0 || !viewport) return;
+      
+      const cardWidth = cards[0].getBoundingClientRect().width;
+      const gap = 20;
+      const viewportWidth = viewport.getBoundingClientRect().width;
+      
+      cardsPorPagina = Math.floor((viewportWidth + gap) / (cardWidth + gap));
+      if (cardsPorPagina < 1) cardsPorPagina = 1;
+      
+      totalPaginas = Math.ceil(cards.length / cardsPorPagina);
+      
+      if (paginaAtual >= totalPaginas) paginaAtual = totalPaginas - 1;
+      if (paginaAtual < 0) paginaAtual = 0;
+      
+      const deslocamento = paginaAtual * cardsPorPagina * (cardWidth + gap);
+      track.style.transform = `translateX(-${deslocamento}px)`;
+    }
+
+    function mudarPagina(direcao) {
+      paginaAtual += direcao;
+      if (paginaAtual < 0) paginaAtual = 0;
+      if (paginaAtual >= totalPaginas) paginaAtual = totalPaginas - 1;
+      atualizarCarrossel();
+    }
+    
+    function abrirModal(titulo, texto) {
+      document.getElementById('modalTitulo').innerText = titulo;
+      document.getElementById('modalTexto').innerText = texto;
+      document.getElementById('modal').style.display = 'flex';
+    }
+    
+    function fecharModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+    
+    window.onclick = function(event) {
+      const modal = document.getElementById('modal');
+      if (event.target === modal) fecharModal();
+    }
+    
+    window.addEventListener('load', atualizarCarrossel);
+    window.addEventListener('resize', atualizarCarrossel);
+  </script>
+
+</body>
+</html>

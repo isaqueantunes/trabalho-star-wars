@@ -1,0 +1,564 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  background: #3e3e3e;
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* FUNDO ANIMADO DE ESTRELAS */
+.space {
+  position: fixed;
+  width: 100%;
+  height: 400%;
+  background: radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: moveStars 60s linear infinite;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+@keyframes moveStars {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-500px, -500px); }
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  padding: 50px 20px;
+  z-index: 1;
+  position: relative;
+}
+
+/* HEADER */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.35)
+  );
+
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-content {
+  width: 100%;
+  max-width: 1400px;
+  height: 70px;
+
+  margin: 0 auto;
+  padding: 0 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* BOTÃO MENU */
+.menu-btn {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.menu-btn:hover {
+  transform: scale(1.08);
+}
+
+/* LOGO */
+.logo-topo {
+  color: #fff;
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 6px;
+
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* MENU DESKTOP */
+.desktop-nav {
+  display: flex;
+  gap: 25px;
+}
+
+.desktop-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  position: relative;
+  transition: 0.3s;
+}
+
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+
+  width: 0;
+  height: 2px;
+
+  background: #fff;
+  transition: width 0.3s ease;
+}
+
+.desktop-nav a:hover::after {
+  width: 100%;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .logo-topo {
+    font-size: 1rem;
+    letter-spacing: 4px;
+  }
+
+  .header-content {
+    padding: 0 18px;
+  }
+}
+
+.menu-btn {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.logo-topo {
+  color: #fff;
+  font-family: "Orbitron", sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.btn-ingresso {
+  text-decoration: none;
+  background: #c7e600;
+  color: #111;
+  font-weight: bold;
+  font-size: 0.95rem;
+
+  padding: 12px 18px;
+  border-radius: 3px;
+
+  transition: 0.3s;
+}
+
+.btn-ingresso:hover {
+  background: #e2ff38;
+  transform: scale(1.05);
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+
+  filter: brightness(0.55);
+  transform: scale(1.03);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.25)
+  );
+
+  z-index: 1;
+}
+
+/* TEXTO CENTRAL */
+.hero-title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  line-height: 0.9;
+}
+
+.hero-title span {
+  font-size: clamp(4rem, 10vw, 9rem);
+
+  color: transparent;
+  -webkit-text-stroke: 3px rgba(255, 255, 255, 0.95);
+
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 0.1),
+    0 0 24px rgba(255, 255, 255, 0.08);
+}
+
+/* MENU LATERAL */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -280px;
+
+  width: 280px;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.96);
+  padding: 90px 30px;
+
+  z-index: 120;
+  transition: left 0.3s ease;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar a {
+  display: block;
+  margin-bottom: 22px;
+
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.15rem;
+}
+
+/* FUNDO ESCURO MENU */
+.overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  opacity: 0;
+  visibility: hidden;
+
+  z-index: 110;
+  transition: 0.3s;
+}
+
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* CARD PADRÃO */
+.card, .card-wrapper {
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+/* CARD DE NAVES */
+.card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.card-wrapper .circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+  position: relative;
+  transition: 0.4s;
+}
+
+.card-wrapper .circle::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.card-wrapper .circle img {
+  width: 100px;
+  transition: 0.6s;
+}
+
+.card-wrapper span {
+  display: block;
+  margin-top: 15px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #aaa;
+}
+
+.card-wrapper:hover .circle {
+  border-color: white;
+  transform: scale(1.1);
+}
+
+.card-wrapper:hover .circle::before {
+  opacity: 1;
+  box-shadow: 25px rgb(216, 202, 0);
+}
+
+.card-wrapper:hover img {
+  transform: rotate(10deg) scale(1.1);
+}
+
+.card-wrapper:hover span {
+  color: white;
+}
+
+/* BOTÃO SAIBA MAIS */
+.btn-saiba {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.3);
+  color: #ccc;
+  padding: 8px 20px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.btn-saiba:hover {
+  border-color: rgb(216, 202, 0);
+  color: rgb(216, 202, 0);
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #1a1a2e;
+  border: 2px solid rgb(216, 202, 0);
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  padding: 25px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.modal-header h2 {
+  color: rgb(216, 202, 0);
+}
+
+.close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: rgb(216, 202, 0);
+}
+
+/* TELAS */
+.personagens {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.naves {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* ========== CARROSSEL CORRIGIDO E SIMPLIFICADO ========== */
+.carousel-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.carousel-viewport {
+  width: 900px;
+  max-width: calc(100vw - 120px);
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.personagens-track {
+  display: flex;
+  flex-direction: row;
+  transition: transform 0.5s ease;
+  gap: 20px;
+  width: max-content;
+}
+
+/* CARDS DO CARROSSEL - TODOS ENFILEIRADOS */
+.personagens-track .card {
+  flex: 0 0 280px;
+  width: 280px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.personagens-track .card img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255,255,255,0.2);
+  transition: 0.3s;
+}
+
+.personagens-track .card img:hover {
+  border-color: rgb(216, 202, 0);
+  transform: scale(1.05);
+}
+
+.personagens-track .card p {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: white;
+}
+
+/* BOTÕES DO CARROSSEL */
+.carousel-btn {
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.carousel-btn:hover {
+  background: rgb(216, 202, 0);
+  color: black;
+  border-color: rgb(216, 202, 0);
+  transform: scale(1.1);
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .carousel-viewport {
+    width: 460px;
+  }
+  
+  .personagens-track .card {
+    flex: 0 0 220px;
+    width: 220px;
+  }
+  
+  .personagens-track .card img {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .carousel-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 20px;  
+  }
+}
+
+@media (max-width: 580px) {
+  .carousel-viewport {
+    width: 240px;
+  }
+  
+  .personagens-track .card {
+    flex: 0 0 220px;
+    width: 220px;
+  }
+}
+
